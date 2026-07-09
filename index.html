@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Todo Dashboard</title>
+    <link rel="stylesheet" href="./styles/reset.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-copy">
+          <p class="eyebrow">Analog Focus Flow</p>
+          <h1>해야 할 일과 집중 시간을 한 흐름으로</h1>
+          <p class="subtitle">아날로그 타이머와 카드형 투두 보드로 오늘의 집중을 설계하세요.</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="focus-mode-toggle" class="ghost-button" type="button">집중 모드</button>
+          <button id="open-settings-button" class="ghost-button" type="button">타이머 설정</button>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="stats-grid" aria-label="통계 카드">
+          <article class="stat-card peach-card">
+            <p class="stat-label">오늘 집중 시간</p>
+            <strong id="today-focus-time" class="stat-value">0분</strong>
+          </article>
+          <article class="stat-card cream-card">
+            <p class="stat-label">오늘 완료한 할 일</p>
+            <strong id="today-completed-count" class="stat-value">0개</strong>
+          </article>
+          <article class="stat-card mint-card">
+            <p class="stat-label">이번 주 뽀모도로</p>
+            <strong id="week-pomodoro-count" class="stat-value">0회</strong>
+          </article>
+          <article class="stat-card sky-card">
+            <p class="stat-label">가장 집중한 프로젝트</p>
+            <strong id="top-project-name" class="stat-value">없음</strong>
+          </article>
+        </section>
+
+        <section class="main-grid">
+          <section class="panel timer-panel">
+            <div class="panel-header">
+              <div class="panel-copy">
+                <p class="eyebrow">Focus Timer</p>
+                <h2>아날로그 집중 타이머</h2>
+                <p class="panel-subtitle">손으로 돌리는 타이머처럼 직관적인 다이얼 방식</p>
+              </div>
+            </div>
+
+            <div class="analog-stage">
+              <div class="analog-header">
+                <p id="timer-phase-label" class="timer-phase">집중 시간</p>
+                <div class="analog-meta">
+                  <span class="summary-label">연결된 작업</span>
+                  <strong id="summary-task" class="analog-task">미선택</strong>
+                </div>
+              </div>
+
+              <div id="analog-timer" class="analog-timer" aria-label="아날로그 타이머">
+                <div class="analog-face">
+                  <div id="analog-progress" class="analog-progress"></div>
+                  <div id="analog-hand" class="analog-hand"></div>
+                  <div class="analog-center"></div>
+                  <div id="analog-markers" class="analog-markers" aria-hidden="true"></div>
+                  <div class="analog-label analog-label-top">0</div>
+                  <div class="analog-label analog-label-right">15</div>
+                  <div class="analog-label analog-label-bottom">30</div>
+                  <div class="analog-label analog-label-left">45</div>
+                </div>
+              </div>
+
+              <div class="timer-readout">
+                <strong id="timer-display">25:00</strong>
+                <p id="focus-task-name" class="focus-task-name">현재 집중 작업을 선택하세요.</p>
+              </div>
+            </div>
+
+            <div class="timer-actions">
+              <button id="start-timer-button" class="primary-button" type="button">시작</button>
+              <button id="pause-timer-button" class="soft-button" type="button">일시정지</button>
+              <button id="reset-timer-button" class="ghost-button" type="button">종료</button>
+            </div>
+
+            <div class="session-summary">
+              <div class="summary-pill">
+                <span class="summary-label">현재 단계</span>
+                <strong id="summary-phase">집중</strong>
+              </div>
+              <div class="summary-pill">
+                <span class="summary-label">예정된 흐름</span>
+                <strong id="summary-next-phase">짧은 휴식</strong>
+              </div>
+              <div class="summary-pill">
+                <span class="summary-label">오늘 완료 세션</span>
+                <strong id="summary-session-count">0회</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel todo-panel">
+            <div class="panel-header">
+              <div class="panel-copy">
+                <p class="eyebrow">Today Board</p>
+                <h2>카드형 투두 보드</h2>
+                <p class="panel-subtitle">생각나는 일을 빠르게 캡처하고, 집중할 카드 하나를 선택하세요.</p>
+              </div>
+            </div>
+
+            <div class="todo-surface">
+              <div class="todo-sidebar">
+                <div class="nav-card active">
+                  <span class="nav-title">Today</span>
+                  <span class="nav-count" id="today-task-count">0</span>
+                </div>
+                <div class="nav-card">
+                  <span class="nav-title">Inbox</span>
+                  <span class="nav-hint">빠른 캡처</span>
+                </div>
+                <div class="nav-card">
+                  <span class="nav-title">In Focus</span>
+                  <span class="nav-hint">현재 집중 작업</span>
+                </div>
+              </div>
+
+              <div class="todo-board">
+                <form id="task-form" class="quick-capture-card">
+                  <div class="capture-header">
+                    <div>
+                      <p class="capture-title">Quick capture</p>
+                      <p class="capture-subtitle">지금 떠오른 일을 빠르게 저장</p>
+                    </div>
+                    <button class="primary-button" type="submit">추가</button>
+                  </div>
+
+                  <label class="field field-inline">
+                    <input id="task-title-input" name="title" type="text" placeholder="예: 알고리즘 문제 3개 풀기" required />
+                  </label>
+
+                  <div class="capture-row">
+                    <label class="field">
+                      <span>프로젝트</span>
+                      <input id="task-project-input" name="project" type="text" placeholder="예: 공부" />
+                    </label>
+                    <label class="field">
+                      <span>우선순위</span>
+                      <select id="task-priority-input" name="priority">
+                        <option value="high">높음</option>
+                        <option value="medium" selected>중간</option>
+                        <option value="low">낮음</option>
+                      </select>
+                    </label>
+                    <label class="field field-small">
+                      <span>예상 뽀모</span>
+                      <input id="task-estimate-input" name="estimate" type="number" min="1" max="12" value="1" />
+                    </label>
+                  </div>
+                </form>
+
+                <div class="board-headline">
+                  <div>
+                    <p class="eyebrow">Today</p>
+                    <h3>오늘 처리할 카드</h3>
+                  </div>
+                  <p class="board-caption">선택한 카드는 타이머와 자동 연결됩니다.</p>
+                </div>
+
+                <div id="task-list" class="task-list card-list" aria-live="polite"></div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel trends-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Weekly Trend</p>
+              <h2>최근 7일 집중 추이</h2>
+            </div>
+          </div>
+          <div id="weekly-trend" class="trend-chart" aria-label="최근 7일 집중 시간 차트"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-card">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Settings</p>
+            <h2 id="settings-title">타이머 설정</h2>
+          </div>
+          <button id="close-settings-button" class="ghost-button" type="button">닫기</button>
+        </div>
+        <form id="settings-form" class="settings-form">
+          <div class="form-row">
+            <label class="field">
+              <span>집중 시간(분)</span>
+              <input name="focusDuration" type="number" min="1" max="180" />
+            </label>
+            <label class="field">
+              <span>짧은 휴식(분)</span>
+              <input name="shortBreak" type="number" min="1" max="60" />
+            </label>
+            <label class="field">
+              <span>긴 휴식(분)</span>
+              <input name="longBreak" type="number" min="1" max="120" />
+            </label>
+            <label class="field">
+              <span>긴 휴식 주기</span>
+              <input name="longBreakInterval" type="number" min="2" max="12" />
+            </label>
+          </div>
+          <div class="checkbox-row">
+            <label><input name="autoStartBreak" type="checkbox" /> 휴식 자동 시작</label>
+            <label><input name="autoStartFocus" type="checkbox" /> 다음 집중 자동 시작</label>
+            <label><input name="enableNotification" type="checkbox" /> 브라우저 알림 사용</label>
+          </div>
+          <button class="primary-button" type="submit">설정 저장</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="session-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="session-title">
+      <div class="modal-card">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Session Review</p>
+            <h2 id="session-title">세션을 어떻게 마쳤나요?</h2>
+          </div>
+        </div>
+        <form id="session-form" class="settings-form">
+          <div class="radio-row">
+            <label><input type="radio" name="result" value="completed" checked /> 완료</label>
+            <label><input type="radio" name="result" value="partial" /> 부분 진행</label>
+            <label><input type="radio" name="result" value="interrupted" /> 중단</label>
+          </div>
+          <label class="field">
+            <span>메모</span>
+            <textarea name="memo" rows="4" placeholder="예: 문제 1개 완료, 개념 복습 필요"></textarea>
+          </label>
+          <button class="primary-button" type="submit">기록 저장</button>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./scripts/app.js"></script>
+  </body>
+</html>
