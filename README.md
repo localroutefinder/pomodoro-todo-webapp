@@ -5,6 +5,12 @@
 
 **Live repo:** [github.com/localroutefinder/pomodoro-todo-webapp](https://github.com/localroutefinder/pomodoro-todo-webapp)
 
+## 미리보기 (모바일)
+
+| Pomodoro Timer | Todo Board |
+| --- | --- |
+| ![모바일 아날로그 타이머](./docs/screenshots/mobile-pomodoro.png) | ![모바일 카드형 투두](./docs/screenshots/mobile-todo.png) |
+
 ## 주요 기능
 
 - **아날로그 집중 타이머** — 기계식 타이머 느낌의 다이얼 UI, 집중 / 짧은 휴식 / 긴 휴식 전환
